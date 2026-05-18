@@ -1,540 +1,575 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>Igloo.inc – Sneakers Store</title>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Igloo.inc – Sneakers Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#4db1ff;--dark:#1c1c1e;--gray:#f2f2f7}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--gray);color:var(--dark);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+/* SPLASH */
+#splash{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity .8s ease,visibility .8s ease}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+#splashCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
+.splash-logo{position:relative;z-index:2;font-size:48px;font-weight:900;color:#fff;letter-spacing:-1px;animation:pulseGlow 2s infinite}
+.splash-logo span{color:var(--blue)}
+@keyframes pulseGlow{0%,100%{text-shadow:0 0 20px #4db1ff88}50%{text-shadow:0 0 60px #4db1ffcc,0 0 100px #4db1ff44}}
+.splash-tagline{position:relative;z-index:2;font-size:13px;color:#ffffff77;letter-spacing:4px;text-transform:uppercase;animation:fadeUp 1s ease .5s forwards;opacity:0}
+.splash-btn{position:relative;z-index:2;padding:16px 40px;background:var(--blue);border:none;border-radius:50px;font-size:16px;font-weight:800;color:#000;cursor:pointer;animation:fadeUp 1s ease 1.2s forwards;opacity:0;box-shadow:0 0 40px #4db1ff55;transition:transform .15s;-webkit-tap-highlight-color:transparent}
+.splash-btn:active{transform:scale(.96)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #f2f2f7;
-      color: #1c1c1e;
-      -webkit-font-smoothing: antialiased;
-    }
+/* HEADER */
+header{position:sticky;top:0;z-index:100;background:#000;color:#fff}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.logo{font-size:22px;font-weight:900;letter-spacing:-.5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.logo span{color:var(--blue)}
+.cart-btn{background:var(--blue);border:none;padding:10px 16px;border-radius:20px;color:#000;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.nav-scroll{display:flex;gap:10px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;border-top:1px solid #ffffff15}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav-item{white-space:nowrap;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;border:none;cursor:pointer;background:#ffffff15;color:#fff;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.nav-item.active{background:var(--blue);color:#000}
 
-    /* ── HEADER ── */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 20px;
-      background: #000;
-      color: #fff;
-    }
+/* HERO */
+.hero{background:linear-gradient(135deg,#0a0a0a 0%,#1a1a2e 50%,#16213e 100%);padding:44px 20px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:300px;height:300px;background:radial-gradient(circle,#4db1ff33 0%,transparent 70%);top:-80px;right:-80px;border-radius:50%;animation:floatOrb 6s ease-in-out infinite}
+.hero::after{content:'';position:absolute;width:200px;height:200px;background:radial-gradient(circle,#4db1ff22 0%,transparent 70%);bottom:-60px;left:-40px;border-radius:50%;animation:floatOrb 8s ease-in-out infinite reverse}
+@keyframes floatOrb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-20px) scale(1.1)}}
+.hero-content{position:relative;z-index:1}
+.hero h2{font-size:30px;font-weight:900;color:#fff;margin-bottom:8px;line-height:1.1}
+.hero h2 span{color:var(--blue)}
+.hero p{font-size:15px;color:#ffffff77;margin-bottom:20px}
+.hero-badge{display:inline-block;background:var(--blue);color:#000;font-size:12px;font-weight:700;padding:6px 16px;border-radius:20px;letter-spacing:1px}
 
-    header h1 {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-    }
+/* CATALOGUE */
+.section-title{padding:20px 16px 8px;font-size:18px;font-weight:800}
+#catalog{padding:8px 16px 20px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:#fff;border-radius:20px;padding:14px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .2s;-webkit-tap-highlight-color:transparent;animation:cardIn .4s ease backwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.card:active{transform:scale(.97)}
+.card-img-wrap{position:relative;overflow:hidden;border-radius:14px;background:var(--gray)}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;transition:transform .4s ease}
+.card:active img{transform:scale(1.06)}
+.card-badge{position:absolute;top:8px;left:8px;background:#ff3b30;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px}
+.card h3{font-size:13px;font-weight:700;line-height:1.3;text-align:left}
+.card .brand{font-size:11px;color:#888;font-weight:600;text-align:left}
+.card-meta{display:flex;justify-content:space-between;align-items:center}
+.card .price{font-size:15px;font-weight:800;color:var(--blue)}
+.sizes-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.size-chip{padding:4px 7px;border-radius:8px;border:1.5px solid #e5e5ea;font-size:11px;font-weight:600;color:#555;background:#fff;cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent}
+.size-chip.selected{background:#000;color:#fff;border-color:#000}
+.size-chip.unavailable{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.add-btn{padding:10px;width:100%;border:none;border-radius:12px;background:#000;color:#fff;font-size:13px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.add-btn:active{background:#333}
 
-    header h1 span {
-      color: #4db1ff;
-    }
+/* MODAL PRODUIT */
+#productModal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;display:flex;align-items:flex-end;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#productModal.hidden{display:none}
+.product-sheet{background:#fff;width:100%;max-height:92vh;border-radius:28px 28px 0 0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 40px}
+.product-sheet-handle{width:40px;height:4px;background:#ccc;border-radius:2px;margin:14px auto 0}
+.view360-hint{text-align:center;font-size:12px;color:#aaa;padding:8px 0;letter-spacing:1px}
+.product-img-3d{width:100%;aspect-ratio:1/1;object-fit:cover;cursor:grab;display:block;transition:transform .1s ease}
+.product-info{padding:20px}
+.product-brand{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px}
+.product-name{font-size:22px;font-weight:900;margin:4px 0 6px;line-height:1.2}
+.product-price{font-size:24px;font-weight:900;color:var(--blue);margin-bottom:14px}
+.product-desc{font-size:14px;line-height:1.65;color:#555;margin-bottom:20px}
+.product-sizes-title{font-size:13px;font-weight:700;margin-bottom:10px;color:#333}
+.product-sizes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.product-size-btn{width:50px;height:42px;border-radius:10px;border:1.5px solid #e5e5ea;font-size:13px;font-weight:600;background:#fff;cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent}
+.product-size-btn.selected{background:#000;color:#fff;border-color:#000}
+.product-size-btn.unavailable{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.product-add-btn{width:100%;padding:16px;background:#000;color:#fff;border:none;border-radius:16px;font-size:16px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.product-add-btn:active{background:#333}
+.product-close-btn{width:100%;padding:14px;margin-top:12px;background:var(--gray);border:none;color:var(--dark);border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
 
-    .cart-btn {
-      background: #4db1ff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 20px;
-      color: #000;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      -webkit-tap-highlight-color: transparent;
-    }
+/* MODAL PANIER */
+#cartModal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;z-index:200;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#cartModal.hidden{display:none}
+.cart-sheet{background:#fff;width:100%;max-height:90vh;border-radius:24px 24px 0 0;padding:24px 20px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.cart-handle{width:40px;height:4px;background:#ccc;border-radius:2px;margin:0 auto 20px}
+.cart-sheet h2{font-size:20px;font-weight:800;margin-bottom:16px}
+#cartList{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+#cartList li{display:flex;justify-content:space-between;align-items:center;background:var(--gray);border-radius:12px;padding:12px 14px;font-size:14px}
+#cartList li .item-info{display:flex;flex-direction:column;gap:2px}
+#cartList li .item-size{font-size:12px;color:#888}
+#cartList li .remove-btn{background:none;border:none;font-size:18px;cursor:pointer;color:#ff3b30;-webkit-tap-highlight-color:transparent}
+.cart-empty{text-align:center;color:#888;padding:20px 0;font-size:15px}
+.total-box{display:flex;justify-content:space-between;font-size:17px;font-weight:700;padding:14px 0;border-top:1px solid #e5e5ea;border-bottom:1px solid #e5e5ea;margin-bottom:20px}
+#orderForm h3{font-size:17px;font-weight:700;margin-bottom:14px}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:#636366;margin-bottom:5px}
+.form-group input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #e5e5ea;font-size:16px;background:#f9f9f9;color:var(--dark);-webkit-appearance:none;outline:none}
+.form-group input:focus{border-color:var(--blue);background:#fff}
+.submit-btn{width:100%;padding:15px;background:var(--blue);border:none;border-radius:14px;font-size:16px;font-weight:700;color:#000;cursor:pointer;margin-top:4px;-webkit-tap-highlight-color:transparent}
+.submit-btn:active{opacity:.85}
+.close-btn{width:100%;padding:14px;margin-top:10px;background:var(--gray);border:none;color:var(--dark);border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#confirmation{display:none;text-align:center;padding:30px 0}
+#confirmation .check{font-size:56px;margin-bottom:12px}
+#confirmation h3{font-size:20px;font-weight:800;margin-bottom:8px}
+#confirmation p{color:#636366;font-size:15px}
 
-    /* ── HERO ── */
-    .hero {
-      background: linear-gradient(135deg, #4db1ff 0%, #a8dcff 100%);
-      padding: 40px 20px;
-      text-align: center;
-    }
+/* TOAST */
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:#1c1c1e;color:#fff;padding:12px 24px;border-radius:50px;font-size:14px;font-weight:600;z-index:9998;transition:transform .35s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
 
-    .hero h2 {
-      font-size: 26px;
-      font-weight: 800;
-      color: #000;
-      margin-bottom: 8px;
-    }
-
-    .hero p {
-      font-size: 15px;
-      color: #1c1c1e;
-      opacity: 0.75;
-    }
-
-    /* ── CATALOGUE ── */
-    #catalog {
-      padding: 20px 16px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .card img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 12px;
-      background: #f2f2f7;
-    }
-
-    .card h3 {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .card .price {
-      font-size: 16px;
-      font-weight: 800;
-      color: #4db1ff;
-    }
-
-    .card button {
-      padding: 10px;
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      background: #000;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .card button:active {
-      background: #333;
-    }
-
-    /* ── MODAL PANIER ── */
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.55);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 200;
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-    }
-
-    .modal.hidden {
-      display: none;
-    }
-
-    .modal-content {
-      background: #fff;
-      width: 100%;
-      max-height: 90vh;
-      border-radius: 24px 24px 0 0;
-      padding: 24px 20px 40px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .modal-handle {
-      width: 40px;
-      height: 4px;
-      background: #ccc;
-      border-radius: 2px;
-      margin: 0 auto 20px;
-    }
-
-    .modal-content h2 {
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 16px;
-    }
-
-    /* Liste du panier */
-    #cartList {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    #cartList li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #f2f2f7;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 14px;
-    }
-
-    #cartList li button {
-      background: none;
-      border: none;
-      font-size: 18px;
-      cursor: pointer;
-      line-height: 1;
-      color: #ff3b30;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .cart-empty {
-      text-align: center;
-      color: #888;
-      padding: 20px 0;
-      font-size: 15px;
-    }
-
-    .total-box {
-      display: flex;
-      justify-content: space-between;
-      font-size: 17px;
-      font-weight: 700;
-      padding: 14px 0;
-      border-top: 1px solid #e5e5ea;
-      border-bottom: 1px solid #e5e5ea;
-      margin-bottom: 20px;
-    }
-
-    /* ── FORMULAIRE ── */
-    #orderForm h3 {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: #636366;
-      margin-bottom: 5px;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 12px;
-      border: 1.5px solid #e5e5ea;
-      font-size: 16px;
-      background: #f9f9f9;
-      color: #1c1c1e;
-      -webkit-appearance: none;
-      outline: none;
-    }
-
-    .form-group input:focus {
-      border-color: #4db1ff;
-      background: #fff;
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 15px;
-      background: #4db1ff;
-      border: none;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 700;
-      color: #000;
-      cursor: pointer;
-      margin-top: 4px;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .submit-btn:active {
-      opacity: 0.85;
-    }
-
-    .close-btn {
-      width: 100%;
-      padding: 14px;
-      margin-top: 10px;
-      background: #f2f2f7;
-      border: none;
-      color: #1c1c1e;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    /* ── CONFIRMATION ── */
-    #confirmation {
-      display: none;
-      text-align: center;
-      padding: 30px 0;
-    }
-
-    #confirmation .check {
-      font-size: 56px;
-      margin-bottom: 12px;
-    }
-
-    #confirmation h3 {
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    #confirmation p {
-      color: #636366;
-      font-size: 15px;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      text-align: center;
-      padding: 30px 20px;
-      font-size: 13px;
-      color: #aeaeb2;
-    }
-
-  </style>
+footer{text-align:center;padding:30px 20px;font-size:13px;color:#aeaeb2;border-top:1px solid #e5e5ea}
+</style>
 </head>
 <body>
 
+<!-- SPLASH -->
+<div id="splash">
+  <canvas id="splashCanvas"></canvas>
+  <div class="splash-logo">Igloo<span>.inc</span></div>
+  <p class="splash-tagline">The sneaker culture</p>
+  <button class="splash-btn" id="enterBtn">Entrer dans la boutique →</button>
+</div>
+
 <!-- HEADER -->
 <header>
-  <h1>Igloo<span>.inc</span></h1>
-  <button class="cart-btn" id="openCart">
-    🛒 <span id="cartCount">0</span>
-  </button>
+  <div class="topbar">
+    <div class="logo" id="logoHome">Igloo<span>.inc</span></div>
+    <button class="cart-btn" id="openCart">🛒 <span id="cartCount">0</span></button>
+  </div>
+  <nav class="nav-scroll">
+    <button class="nav-item active" data-cat="all">Tout</button>
+    <button class="nav-item" data-cat="homme">Homme</button>
+    <button class="nav-item" data-cat="femme">Femme</button>
+    <button class="nav-item" data-cat="enfant">Enfant</button>
+    <button class="nav-item" data-cat="running">Running</button>
+    <button class="nav-item" data-cat="lifestyle">Lifestyle</button>
+    <button class="nav-item" data-cat="basketball">Basketball</button>
+    <button class="nav-item" data-cat="collab">Collab</button>
+  </nav>
 </header>
 
 <!-- HERO -->
 <section class="hero">
-  <h2>Fresh kicks. Fresh style.</h2>
-  <p>Découvrez les dernières sneakers sélectionnées par Igloo.inc.</p>
+  <div class="hero-content">
+    <h2>Fresh kicks.<br><span>Fresh style.</span></h2>
+    <p>Les meilleures paires, livrées chez vous.</p>
+    <span class="hero-badge">🔥 NOUVEAUTÉS 2026</span>
+  </div>
 </section>
 
-<!-- CATALOGUE -->
+<p class="section-title" id="sectionTitle">Tous les modèles</p>
 <main id="catalog"></main>
 
-<!-- MODAL PANIER -->
-<div id="cartModal" class="modal hidden">
-  <div class="modal-content">
-    <div class="modal-handle"></div>
-    <h2>Votre panier</h2>
-
-    <ul id="cartList"></ul>
-
-    <div id="cartEmptyMsg" class="cart-empty">Votre panier est vide 🛒</div>
-
-    <div class="total-box" id="totalBox" style="display:none">
-      <span>Total</span>
-      <strong id="cartTotal">0 €</strong>
+<!-- MODAL PRODUIT -->
+<div id="productModal" class="hidden">
+  <div class="product-sheet">
+    <div class="product-sheet-handle"></div>
+    <p class="view360-hint">↔ Glisse pour voir la paire en 360°</p>
+    <img id="productImg" class="product-img-3d" src="" alt="">
+    <div class="product-info">
+      <p class="product-brand" id="productBrand"></p>
+      <h2 class="product-name" id="productName"></h2>
+      <p class="product-price" id="productPrice"></p>
+      <p class="product-desc" id="productDesc"></p>
+      <p class="product-sizes-title">Sélectionner une taille (EU)</p>
+      <div class="product-sizes" id="productSizes"></div>
+      <button class="product-add-btn" id="productAddBtn">Ajouter au panier</button>
+      <button class="product-close-btn" id="closeProduct">Fermer</button>
     </div>
+  </div>
+</div>
 
-    <!-- FORMULAIRE -->
+<!-- MODAL PANIER -->
+<div id="cartModal" class="hidden">
+  <div class="cart-sheet">
+    <div class="cart-handle"></div>
+    <h2>Votre panier</h2>
+    <ul id="cartList"></ul>
+    <div id="cartEmptyMsg" class="cart-empty">Votre panier est vide 🛒</div>
+    <div class="total-box" id="totalBox" style="display:none">
+      <span>Total</span><strong id="cartTotal">0 €</strong>
+    </div>
     <form id="orderForm" style="display:none">
       <h3>Finaliser la commande</h3>
-
       <div class="form-group">
-        <label for="name">Nom complet</label>
-        <input type="text" id="name" placeholder="Jean Dupont" autocomplete="name" required>
+        <label for="custName">Nom complet</label>
+        <input type="text" id="custName" placeholder="Jean Dupont" autocomplete="name" required>
       </div>
-
       <div class="form-group">
-        <label for="address">Adresse de livraison</label>
-        <input type="text" id="address" placeholder="12 rue des Lilas, Paris" autocomplete="street-address" required>
+        <label for="custAddress">Adresse de livraison</label>
+        <input type="text" id="custAddress" placeholder="12 rue des Lilas, Paris" autocomplete="street-address" required>
       </div>
-
       <div class="form-group">
-        <label for="phone">Téléphone</label>
-        <input type="tel" id="phone" placeholder="+33 6 00 00 00 00" autocomplete="tel" required>
+        <label for="custPhone">Téléphone</label>
+        <input type="tel" id="custPhone" placeholder="+33 6 00 00 00 00" autocomplete="tel" required>
       </div>
-
       <button type="submit" class="submit-btn">Passer la commande</button>
     </form>
-
-    <!-- CONFIRMATION -->
     <div id="confirmation">
       <div class="check">✅</div>
       <h3>Commande envoyée !</h3>
       <p>Merci, nous vous contacterons sous peu.</p>
     </div>
-
     <button class="close-btn" id="closeCart">Fermer</button>
   </div>
 </div>
 
-<!-- FOOTER -->
+<div id="toast"></div>
 <footer>© 2026 Igloo.inc — Tous droits réservés</footer>
 
 <script>
-  const products = [
-    {
-      id: 1,
-      name: "Nike Air Max Plus",
-      price: 169,
-      img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80"
-    },
-    {
-      id: 2,
-      name: "Adidas Campus 00s",
-      price: 119,
-      img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80"
-    },
-    {
-      id: 3,
-      name: "Jordan 4 Black Cat",
-      price: 299,
-      img: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400&q=80"
-    },
-    {
-      id: 4,
-      name: "New Balance 550",
-      price: 139,
-      img: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&q=80"
-    },
-    {
-      id: 5,
-      name: "Puma Suede Classic",
-      price: 99,
-      img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&q=80"
-    },
-    {
-      id: 6,
-      name: "Converse Chuck 70",
-      price: 109,
-      img: "https://images.unsplash.com/photo-1494496195158-c3bc97d2b93e?w=400&q=80"
-    }
-  ];
+/* ══ PRODUITS ══ */
+const products = [
+  {id:1,name:"Air Max Plus TN",brand:"Nike",price:169,cat:["homme","lifestyle"],badge:"Bestseller",
+   img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80",
+   sizes:{"39":true,"40":true,"41":true,"42":false,"43":true,"44":true,"45":false,"46":true},
+   desc:"La Nike Air Max Plus TN redéfinit le style urbain avec son design ondulé iconique hérité des années 90. La semelle Air visible offre un amorti exceptionnel pour une journée entière de confort. Tige en mesh respirant et overlays synthétiques pour un maintien parfait du pied."},
+  {id:2,name:"Campus 00s",brand:"Adidas",price:119,cat:["homme","femme","lifestyle"],badge:null,
+   img:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&q=80",
+   sizes:{"36":true,"37":true,"38":true,"39":true,"40":false,"41":true,"42":true,"43":true},
+   desc:"Née sur les courts de tennis dans les années 70, la Campus s'est imposée comme une icône du streetwear mondial. La version 00s reprend les codes originaux avec une semelle plus épaisse et un look oversize contemporain. Tige en daim premium avec les 3-Stripes emblématiques."},
+  {id:3,name:"Jordan 4 Black Cat",brand:"Jordan",price:299,cat:["homme","basketball","collab"],badge:"Exclusif",
+   img:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&q=80",
+   sizes:{"40":true,"41":false,"42":true,"43":true,"44":false,"45":true,"46":true,"47":false},
+   desc:"La Jordan 4 Black Cat est l'une des silhouettes les plus désirées de l'histoire du sneaker. Entièrement vêtue d'un noir mat profond, elle évoque la puissance féline de Michael Jordan sur le parquet. Unité Air à l'arrière, nubuck mat et logo Jumpman brodé sur le talon."},
+  {id:4,name:"New Balance 550",brand:"New Balance",price:139,cat:["homme","femme","lifestyle"],badge:null,
+   img:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&q=80",
+   sizes:{"36":true,"37":true,"38":false,"39":true,"40":true,"41":true,"42":true,"43":false},
+   desc:"Sortie des archives où elle dormait depuis les années 90, la New Balance 550 est devenue l'une des silhouettes les plus populaires de la décennie. Profil en cuir épuré, semelle épaisse et logo NB emblématique. Le parfait équilibre entre héritage sportif et style minimaliste."},
+  {id:5,name:"Suede Classic XXI",brand:"Puma",price:99,cat:["homme","lifestyle"],badge:null,
+   img:"https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&q=80",
+   sizes:{"39":true,"40":true,"41":true,"42":true,"43":true,"44":false,"45":true,"46":false},
+   desc:"Depuis 1968, la Puma Suede est le symbole d'une contre-culture qui a traversé le breakdance, le hip-hop et le skate. La XXI modernise cette légende avec un cuir suède renforcé, une semelle vulcanisée redessinée et une Formstripe plus prononcée. Un classique intemporel."},
+  {id:6,name:"Chuck 70 Hi",brand:"Converse",price:109,cat:["homme","femme","lifestyle"],badge:null,
+   img:"https://images.unsplash.com/photo-1494496195158-c3bc97d2b93e?w=600&q=80",
+   sizes:{"36":true,"37":false,"38":true,"39":true,"40":true,"41":true,"42":false,"43":true},
+   desc:"La Chuck 70 est la version premium de l'iconique All Star. Toile épaisse renforcée, doublure en coton et semelle caoutchouc texturée font de cette version haute un must-have intemporel. Portée par des légendes du rock, aujourd'hui adoptée par toutes les générations."},
+  {id:7,name:"Ultraboost 23",brand:"Adidas",price:189,cat:["homme","femme","running"],badge:"Running",
+   img:"https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?w=600&q=80",
+   sizes:{"38":true,"39":true,"40":true,"41":true,"42":true,"43":false,"44":true,"45":true},
+   desc:"L'Adidas Ultraboost 23 est la référence absolue en matière de running performant. Sa semelle Boost full-length restitue 80 % de l'énergie à chaque foulée. L'empeigne Primeknit+ s'adapte à la forme du pied pour un maintien chirurgical. Idéale du 5 km au marathon."},
+  {id:8,name:"Air Force 1 Low",brand:"Nike",price:115,cat:["homme","femme","enfant","lifestyle"],badge:null,
+   img:"https://images.unsplash.com/photo-1597045566677-8cf032ed6634?w=600&q=80",
+   sizes:{"35":true,"36":true,"37":true,"38":true,"39":true,"40":true,"41":true,"42":true,"43":true,"44":true},
+   desc:"Depuis 1982, la Nike Air Force 1 est la sneaker la plus vendue au monde. Son design low-top épuré et sa semelle Air iconique en font la toile parfaite pour toutes les tenues. Cuir pleine fleur, semelle en caoutchouc résistant. Un classique absolu qui ne se démode jamais."},
+  {id:9,name:"Gel-Kayano 30",brand:"Asics",price:159,cat:["femme","running"],badge:"Running",
+   img:"https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&q=80",
+   sizes:{"36":true,"37":true,"38":true,"39":false,"40":true,"41":true,"42":false,"43":true},
+   desc:"La 30e édition de la légendaire Gel-Kayano incarne 30 ans d'excellence en running. Technologie FF Blast+ pour un amorti dynamique, gel Asics à l'arrière pour absorber les chocs, et support de pronation intégré. La chaussure idéale pour les coureurs recherchant stabilité et confort sur longue distance."},
+  {id:10,name:"Yeezy 350 V2",brand:"Adidas",price:249,cat:["homme","femme","collab"],badge:"Collab",
+   img:"https://images.unsplash.com/photo-1584735175097-d0b312d04b01?w=600&q=80",
+   sizes:{"39":true,"40":false,"41":true,"42":true,"43":true},
+   desc:"La Yeezy 350 V2 est devenue l'une des sneakers les plus iconiques et les plus copiées de la décennie. Silhouette sock-like en Primeknit stretch, semelle Boost pour un confort incomparable et bande latérale SPLY-350. Une pièce de collection qui transcende les frontières entre mode et sport."}
+];
 
-  let cart = [];
+let cart = [];
+let currentProduct = null;
+let selectedSizeModal = null;
+let currentCat = "all";
 
-  const catalogEl    = document.getElementById("catalog");
-  const cartModal    = document.getElementById("cartModal");
-  const cartListEl   = document.getElementById("cartList");
-  const cartCountEl  = document.getElementById("cartCount");
-  const cartTotalEl  = document.getElementById("cartTotal");
-  const totalBox     = document.getElementById("totalBox");
-  const cartEmptyMsg = document.getElementById("cartEmptyMsg");
-  const orderForm    = document.getElementById("orderForm");
-  const confirmation = document.getElementById("confirmation");
+const catalogEl  = document.getElementById("catalog");
+const sectionTitle  = document.getElementById("sectionTitle");
+const cartModal  = document.getElementById("cartModal");
+const cartListEl  = document.getElementById("cartList");
+const cartCountEl  = document.getElementById("cartCount");
+const cartTotalEl  = document.getElementById("cartTotal");
+const totalBox  = document.getElementById("totalBox");
+const cartEmptyMsg  = document.getElementById("cartEmptyMsg");
+const orderForm  = document.getElementById("orderForm");
+const confirmation  = document.getElementById("confirmation");
+const productModal  = document.getElementById("productModal");
+const productImg  = document.getElementById("productImg");
+const productBrand  = document.getElementById("productBrand");
+const productName  = document.getElementById("productName");
+const productPrice  = document.getElementById("productPrice");
+const productDesc  = document.getElementById("productDesc");
+const productSizes  = document.getElementById("productSizes");
+const productAddBtn = document.getElementById("productAddBtn");
+const toastEl  = document.getElementById("toast");
 
-  // ── Rendu catalogue
-  function renderCatalog() {
-    catalogEl.innerHTML = products.map(p => `
-      <div class="card">
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  setTimeout(() => toastEl.classList.remove("show"), 2400);
+}
+
+const catLabels = {
+  all:"Tous les modèles", homme:"Homme", femme:"Femme", enfant:"Enfant", running:"Running", lifestyle:"Lifestyle", basketball:"Basketball", collab:"Collab"
+};
+
+function renderCatalog() {
+  const filtered = currentCat === "all" ? products : products.filter(p => p.cat.includes(currentCat));
+  sectionTitle.textContent = catLabels[currentCat] || "Tous les modèles";
+  if (filtered.length === 0) {
+    catalogEl.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#888;padding:40px 0">Aucun article dans cette catégorie.</p>`;
+    return;
+  }
+  catalogEl.innerHTML = filtered.map((p, i) => {
+    const sizeKeys = Object.keys(p.sizes).slice(0, 4);
+    const sizesHtml = sizeKeys.map(s => `<span class="size-chip ${p.sizes[s] ? '' : 'unavailable'}" data-id="${p.id}" data-size="${s}">${s}</span>`).join("");
+    return `<div class="card" style="animation-delay:${i * 0.06}s" onclick="openProduct(${p.id})">
+      <div class="card-img-wrap">
         <img src="${p.img}" alt="${p.name}" loading="lazy">
-        <h3>${p.name}</h3>
-        <p class="price">${p.price} €</p>
-        <button onclick="addToCart(${p.id})">Ajouter au panier</button>
+        ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ""}
       </div>
-    `).join("");
+      <p class="brand">${p.brand}</p>
+      <h3>${p.name}</h3>
+      <div class="card-meta">
+        <span class="price">${p.price} €</span>
+      </div>
+      <div class="sizes-row">${sizesHtml}</div>
+      <button class="add-btn" onclick="quickAdd(event, ${p.id})">Ajouter au panier</button>
+    </div>`;
+  }).join("");
+}
+
+function quickAdd(e, id) {
+  e.stopPropagation();
+  const product = products.find(p => p.id === id);
+  const chip = document.querySelector(`.size-chip.selected[data-id="${id}"]`);
+  const size = chip ? chip.dataset.size : null;
+  cart.push({ ...product, cartId: Date.now() + Math.random(), size: size || "Non précisée" });
+  updateCartUI();
+  showToast(`${product.name} ajouté ✓`);
+}
+
+document.addEventListener("click", e => {
+  if (e.target.classList.contains("size-chip") && !e.target.classList.contains("unavailable")) {
+    e.stopPropagation();
+    const id = e.target.dataset.id;
+    document.querySelectorAll(`.size-chip[data-id="${id}"]`).forEach(c => c.classList.remove("selected"));
+    e.target.classList.add("selected");
   }
+});
 
-  // ── Ajout au panier
-  function addToCart(id) {
-    const product = products.find(p => p.id === id);
-    cart.push({ ...product, cartId: Date.now() + Math.random() });
-    updateCartUI();
+function openProduct(id) {
+  currentProduct = products.find(p => p.id === id);
+  selectedSizeModal = null;
+  productImg.src = currentProduct.img;
+  productImg.alt = currentProduct.name;
+  productBrand.textContent = currentProduct.brand;
+  productName.textContent = currentProduct.name;
+  productPrice.textContent = currentProduct.price + " €";
+  productDesc.textContent = currentProduct.desc;
+  productSizes.innerHTML = Object.entries(currentProduct.sizes).map(([size, available]) =>
+    `<button class="product-size-btn ${available ? '' : 'unavailable'}" onclick="selectModalSize(this,'${size}')" ${available ? '' : 'disabled'}>${size}</button>`
+  ).join("");
+  productModal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  setup360(productImg);
+}
+
+function selectModalSize(btn, size) {
+  document.querySelectorAll(".product-size-btn").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  selectedSizeModal = size;
+}
+
+document.getElementById("closeProduct").onclick = () => {
+  productModal.classList.add("hidden");
+  document.body.style.overflow = "";
+};
+
+productModal.addEventListener("click", e => {
+  if (e.target === productModal) {
+    productModal.classList.add("hidden");
+    document.body.style.overflow = "";
   }
+});
 
-  // ── Suppression d'un article
-  function removeFromCart(cartId) {
-    cart = cart.filter(item => item.cartId !== cartId);
-    updateCartUI();
+productAddBtn.onclick = () => {
+  if (!currentProduct) return;
+  if (!selectedSizeModal) {
+    showToast("Veuillez sélectionner une taille");
+    return;
   }
+  cart.push({ ...currentProduct, cartId: Date.now() + Math.random(), size: selectedSizeModal });
+  updateCartUI();
+  showToast(`${currentProduct.name} — Taille ${selectedSizeModal} ajouté ✓`);
+  productModal.classList.add("hidden");
+  document.body.style.overflow = "";
+};
 
-  // ── Mise à jour de l'interface du panier
-  function updateCartUI() {
-    cartCountEl.textContent = cart.length;
-
-    if (cart.length === 0) {
-      cartListEl.innerHTML  = "";
-      cartEmptyMsg.style.display = "block";
-      totalBox.style.display     = "none";
-      orderForm.style.display    = "none";
-    } else {
-      cartEmptyMsg.style.display = "none";
-      totalBox.style.display     = "flex";
-      orderForm.style.display    = "block";
-
-      cartListEl.innerHTML = cart.map(item => `
-        <li>
-          <span>${item.name}</span>
-          <span style="display:flex;align-items:center;gap:10px">
-            <strong>${item.price} €</strong>
-            <button onclick="removeFromCart(${item.cartId})" aria-label="Supprimer">✕</button>
-          </span>
-        </li>
-      `).join("");
-
-      const total = cart.reduce((sum, item) => sum + item.price, 0);
-      cartTotalEl.textContent = total + " €";
-    }
-  }
-
-  // ── Ouvrir / fermer le panier
-  document.getElementById("openCart").onclick = () => {
-    confirmation.style.display = "none";
-    orderForm.style.display    = cart.length > 0 ? "block" : "none";
-    cartModal.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
+function setup360(img) {
+  let startX = 0;
+  let isDragging = false;
+  const originalSrc = img.src.split("?")[0];
+  const onStart = e => {
+    startX = e.touches ? e.touches[0].clientX : e.clientX;
+    isDragging = true;
   };
+  const onMove = e => {
+    if (!isDragging) return;
+    const x = e.touches ? e.touches[0].clientX : e.clientX;
+    const delta = x - startX;
+    const angle = Math.min(Math.max(delta / 2, -30), 30);
+    img.style.transform = `perspective(600px) rotateY(${angle}deg) scale(1.04)`;
+  };
+  const onEnd = () => {
+    isDragging = false;
+    img.style.transform = "perspective(600px) rotateY(0deg) scale(1)";
+    img.style.transition = "transform .4s ease";
+    setTimeout(() => img.style.transition = "transform .1s ease", 400);
+  };
+  img.removeEventListener("touchstart", img._ts);
+  img.removeEventListener("touchmove", img._tm);
+  img.removeEventListener("touchend", img._te);
+  img.removeEventListener("mousedown", img._ms);
+  img.removeEventListener("mousemove", img._mm);
+  img.removeEventListener("mouseup", img._me);
+  img._ts = onStart;
+  img._tm = onMove;
+  img._te = onEnd;
+  img._ms = onStart;
+  img._mm = onMove;
+  img._me = onEnd;
+  img.addEventListener("touchstart", onStart, {passive:true});
+  img.addEventListener("touchmove", onMove, {passive:true});
+  img.addEventListener("touchend", onEnd);
+  img.addEventListener("mousedown", onStart);
+  img.addEventListener("mousemove", onMove);
+  img.addEventListener("mouseup", onEnd);
+}
 
-  document.getElementById("closeCart").onclick = () => {
+function updateCartUI() {
+  cartCountEl.textContent = cart.length;
+  if (cart.length === 0) {
+    cartListEl.innerHTML = "";
+    cartEmptyMsg.style.display = "block";
+    totalBox.style.display = "none";
+    orderForm.style.display = "none";
+  } else {
+    cartEmptyMsg.style.display = "none";
+    totalBox.style.display = "flex";
+    orderForm.style.display = "block";
+    cartListEl.innerHTML = cart.map(item => `
+      <li>
+        <div class="item-info">
+          <span>${item.name}</span>
+          <span class="item-size">Taille : ${item.size}</span>
+        </div>
+        <span style="display:flex;align-items:center;gap:10px">
+          <strong>${item.price} €</strong>
+          <button class="remove-btn" onclick="removeFromCart(${item.cartId})">✕</button>
+        </span>
+      </li>`).join("");
+    cartTotalEl.textContent = cart.reduce((s, i) => s + i.price, 0) + " €";
+  }
+}
+
+function removeFromCart(cartId) {
+  cart = cart.filter(i => i.cartId !== cartId);
+  updateCartUI();
+}
+
+document.getElementById("openCart").onclick = () => {
+  confirmation.style.display = "none";
+  orderForm.style.display = cart.length > 0 ? "block" : "none";
+  cartModal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+};
+
+document.getElementById("closeCart").onclick = () => {
+  cartModal.classList.add("hidden");
+  document.body.style.overflow = "";
+};
+
+cartModal.addEventListener("click", e => {
+  if (e.target === cartModal) {
     cartModal.classList.add("hidden");
     document.body.style.overflow = "";
-  };
+  }
+});
 
-  // Fermer en cliquant sur le fond
-  cartModal.addEventListener("click", (e) => {
-    if (e.target === cartModal) {
-      cartModal.classList.add("hidden");
-      document.body.style.overflow = "";
+document.getElementById("orderForm").onsubmit = e => {
+  e.preventDefault();
+  orderForm.style.display = "none";
+  totalBox.style.display = "none";
+  cartListEl.innerHTML = "";
+  cartEmptyMsg.style.display = "none";
+  confirmation.style.display = "block";
+  cart = [];
+  cartCountEl.textContent = "0";
+};
+
+document.querySelectorAll(".nav-item").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentCat = btn.dataset.cat;
+    renderCatalog();
+    window.scrollTo({top: sectionTitle.offsetTop - 120, behavior:"smooth"});
+  };
+});
+
+document.getElementById("logoHome").onclick = () => {
+  window.scrollTo({top: 0, behavior:"smooth"});
+};
+
+(function initSplash() {
+  const canvas = document.getElementById("splashCanvas");
+  const ctx = canvas.getContext("2d");
+  let W, H, particles = [];
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  function Particle() {
+    this.reset = function() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.vx = (Math.random() - 0.5) * 0.8;
+      this.vy = (Math.random() - 0.5) * 0.8;
+      this.r = Math.random() * 2 + 0.5;
+      this.alpha = Math.random() * 0.6 + 0.2;
+    };
+    this.reset();
+    this.update = function() {
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+    };
+  }
+  resize();
+  for (let i = 0; i < 120; i++) {
+    const p = new Particle();
+    particles.push(p);
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.update();
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(77,177,255,${p.alpha})`;
+      ctx.fill();
+    });
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 90) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(77,177,255,${0.15 * (1 - dist/90)})`;
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
     }
-  });
-
-  // ── Soumission de la commande
-  orderForm.onsubmit = (e) => {
-    e.preventDefault();
-    orderForm.style.display    = "none";
-    totalBox.style.display     = "none";
-    cartListEl.innerHTML       = "";
-    cartEmptyMsg.style.display = "none";
-    confirmation.style.display = "block";
-    cart = [];
-    cartCountEl.textContent    = "0";
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener("resize", resize);
+  draw();
+  document.getElementById("enterBtn").onclick = () => {
+    document.getElementById("splash").classList.add("hide");
+    document.body.style.overflow = "";
   };
+})();
 
-  // Init
-  renderCatalog();
-  updateCartUI();
+renderCatalog();
+updateCartUI();
 </script>
 </body>
 </html>
